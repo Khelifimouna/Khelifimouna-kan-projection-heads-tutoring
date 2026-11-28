@@ -1,0 +1,8 @@
+# Never commit learner data, annotation keys or secrets
+data/field/*
+!data/field/README.md
+profiles.json
+*annotation_key*
+.env
+__pycache__/
+*.pyc
