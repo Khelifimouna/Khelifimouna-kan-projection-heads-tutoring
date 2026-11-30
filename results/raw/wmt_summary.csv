@@ -1,0 +1,8 @@
+method,kendall,spearman
+MPNet-base cosine,0.1858,0.2707
+MiniLM cosine,0.1773,0.2587
+MiniLM + Linear (ensemble x5),0.1768,0.2581
+MiniLM + KAN-nb (ensemble x5),0.176,0.2569
+"MiniLM + Linear (single head, mean of 5)",0.1737,0.2539
+MiniLM + KAN-nb (single head = meaning agent),0.1732,0.2531
+chrF (surface),0.1661,0.2423

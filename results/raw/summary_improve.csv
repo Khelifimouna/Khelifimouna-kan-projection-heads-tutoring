@@ -1,0 +1,21 @@
+config,metric,mean,diff_vs_KAN-nb_last,enc_positive,CI95_low,CI95_high
+KAN-nb | last,transfer_S,0.8295,0.0,,0.0,0.0
+KAN-nb+EMA | last,transfer_S,0.8294,-0.0002,3/5,-0.0031,0.0023
+KAN-nb+smooth | last,transfer_S,0.8293,-0.0002,2/5,-0.0027,0.0022
+KAN-nb+smooth+EMA | last,transfer_S,0.8286,-0.001,3/5,-0.0037,0.0017
+KAN-nb+EMA | layers,transfer_S,0.8132,-0.0163,0/5,-0.0222,-0.0097
+KAN-nb+smooth+EMA | layers,transfer_S,0.8121,-0.0174,0/5,-0.0227,-0.0108
+KAN-nb+smooth | layers,transfer_S,0.8117,-0.0178,0/5,-0.0244,-0.0109
+KAN-nb | layers,transfer_S,0.8111,-0.0185,0/5,-0.0255,-0.0113
+Linear | last,transfer_S,0.81,-0.0195,0/5,-0.0289,-0.0113
+Linear | layers,transfer_S,0.7897,-0.0398,0/5,-0.0564,-0.0271
+KAN-nb+smooth | last,stsb_test_S,0.8402,0.0003,3/5,-0.0013,0.002
+KAN-nb+EMA | last,stsb_test_S,0.8402,0.0003,3/5,-0.0017,0.002
+KAN-nb | last,stsb_test_S,0.8399,0.0,,0.0,0.0
+KAN-nb+smooth+EMA | last,stsb_test_S,0.8398,-0.0001,1/5,-0.0016,0.0013
+Linear | last,stsb_test_S,0.8319,-0.008,0/5,-0.0148,-0.0028
+KAN-nb+smooth+EMA | layers,stsb_test_S,0.8293,-0.0106,0/5,-0.0129,-0.0084
+KAN-nb+EMA | layers,stsb_test_S,0.8288,-0.0111,0/5,-0.0139,-0.0085
+KAN-nb+smooth | layers,stsb_test_S,0.8274,-0.0125,0/5,-0.0159,-0.0092
+KAN-nb | layers,stsb_test_S,0.8268,-0.0131,0/5,-0.016,-0.0103
+Linear | layers,stsb_test_S,0.826,-0.0139,0/5,-0.0167,-0.011

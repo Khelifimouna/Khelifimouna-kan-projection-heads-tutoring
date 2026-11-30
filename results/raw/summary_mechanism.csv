@@ -1,0 +1,13 @@
+A,B,metric,n_runs,mean_diff,enc_positive,CI95_low,CI95_high,min_enc,max_enc
+KAN-nb,Linear,transfer_S,50,0.0195,5/5,0.0114,0.0282,0.0103,0.032
+KAN-nb,Linear,stsb_test_S,50,0.008,5/5,0.0028,0.0149,0.0013,0.0203
+KAN-nb,SepSpline-Lin,transfer_S,50,0.0144,5/5,0.0116,0.0174,0.0117,0.0185
+KAN-nb,SepSpline-Lin,stsb_test_S,50,0.0047,5/5,0.0014,0.0084,0.0012,0.0112
+KAN-nb,Whiten-Lin,transfer_S,50,0.0264,5/5,0.0223,0.0314,0.0216,0.035
+KAN-nb,Whiten-Lin,stsb_test_S,50,0.0209,5/5,0.0153,0.0254,0.0103,0.0261
+KAN-nb,Whiten-cos,transfer_S,50,0.03,5/5,0.0256,0.0347,0.0238,0.0369
+KAN-nb,Whiten-cos,stsb_test_S,50,0.0116,5/5,0.0075,0.017,0.0065,0.0214
+SepSpline-Lin,Linear,transfer_S,50,0.0052,3/5,-0.0007,0.0119,-0.0014,0.0137
+SepSpline-Lin,Linear,stsb_test_S,50,0.0033,4/5,-0.0001,0.0073,-0.0003,0.0091
+Whiten-Lin,Linear,transfer_S,50,-0.0069,1/5,-0.0142,0.0018,-0.0163,0.0084
+Whiten-Lin,Linear,stsb_test_S,50,-0.0129,0/5,-0.0198,-0.0053,-0.0234,-0.0016

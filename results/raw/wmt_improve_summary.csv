@@ -1,0 +1,13 @@
+method,kendall_test2020
+ResKAN trained on WMT<=2018,0.1865
+KAN-nb trained on WMT<=2018,0.1864
+Best combo: WMT KAN-nb + multilingual src (beta=0.0),0.1864
+Linear trained on WMT<=2018,0.1842
+Fusion raw + KAN-nb STS (alpha=0.7),0.1837
+ResKAN trained on STS-B,0.1836
+MiniLM cosine (raw),0.183
+"Multilingual cos(mt, ref)",0.1827
+Multilingual src+ref (beta=0.0),0.1827
+KAN-nb trained on STS-B,0.1827
+chrF,0.1754
+"Multilingual cos(mt, src)",0.0656

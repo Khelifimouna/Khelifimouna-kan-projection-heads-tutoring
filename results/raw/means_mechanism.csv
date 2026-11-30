@@ -1,0 +1,6 @@
+head,stsb_test_S,transfer_S
+KAN-nb,0.8399,0.8295
+Linear,0.8319,0.81
+SepSpline-Lin,0.8353,0.8152
+Whiten-Lin,0.8191,0.8031
+Whiten-cos,0.8283,0.7995

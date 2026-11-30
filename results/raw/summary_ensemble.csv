@@ -1,0 +1,17 @@
+config,metric,mean,diff_vs_KAN-nb,enc_positive,CI95_low,CI95_high
+KAN-nb (ensemble x5),transfer_S,0.8435,0.0139,5/5,0.012,0.0155
+KAN-nb-G5 (ensemble x5),transfer_S,0.8426,0.0131,5/5,0.011,0.0149
+Res-Lin+KAN (ensemble x5),transfer_S,0.8372,0.0077,5/5,0.0058,0.0096
+KAN-nb,transfer_S,0.8295,0.0,,0.0,0.0
+KAN-nb-G5,transfer_S,0.8261,-0.0034,0/5,-0.0067,-0.0004
+Res-Lin+KAN,transfer_S,0.8247,-0.0049,0/5,-0.0068,-0.003
+Linear (ensemble x5),transfer_S,0.82,-0.0095,0/5,-0.0165,-0.0035
+Linear,transfer_S,0.81,-0.0195,0/5,-0.0282,-0.0114
+Res-Lin+KAN (ensemble x5),stsb_test_S,0.8578,0.0179,5/5,0.0144,0.0217
+KAN-nb (ensemble x5),stsb_test_S,0.8544,0.0145,5/5,0.0123,0.0165
+KAN-nb-G5 (ensemble x5),stsb_test_S,0.8514,0.0115,5/5,0.0081,0.0144
+Res-Lin+KAN,stsb_test_S,0.8446,0.0047,4/5,0.0013,0.0077
+Linear (ensemble x5),stsb_test_S,0.8432,0.0033,4/5,-0.0039,0.0088
+KAN-nb,stsb_test_S,0.8399,0.0,,0.0,0.0
+KAN-nb-G5,stsb_test_S,0.8324,-0.0075,0/5,-0.0094,-0.0058
+Linear,stsb_test_S,0.8319,-0.008,0/5,-0.0144,-0.0028

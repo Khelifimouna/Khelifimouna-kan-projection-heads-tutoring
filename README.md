@@ -4,7 +4,7 @@ Code and experiment logs for the article
 *"Spline Projection Heads and Task-Specialised Agents for Robust, Lightweight Answer Evaluation in a Multi-Agent Language-Tutoring System"*
 (M. Khelifi, S. Bouazizi, H. Ltifi; submitted to *Multiagent and Grid Systems*).
 
-Live demo of the revised system: https://huggingface.co/spaces/mounam/MultiAgent-KAN-English-Learning-v2
+Live demo of the revised system: https://huggingface.co/spaces/mounam/FormMeaning-Agents-English-Tutor
 
 ## Contents
 
