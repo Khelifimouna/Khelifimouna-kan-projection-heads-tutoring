@@ -36,9 +36,9 @@ class ReporterAgent:
         sessions = profile.sessions
         history = profile.score_history
 
-        if len(history) < 2:
+        if len(history) < 3:
             return Report(
-                trend_summary="Pas assez de sessions pour dégager une tendance (au moins 2 requises).",
+                trend_summary="Pas encore assez d'exercices pour une analyse (au moins 3).",
                 strength="—", weakness="—",
                 recommendation="Poursuivez quelques exercices pour permettre une première analyse.",
                 stability_note="—"
@@ -91,8 +91,10 @@ class ReporterAgent:
         # --- recommendation ---
         if category_avg and category_avg.get(worst_type, 1.0) < self.WEAK:
             recommendation = f"Concentrez les prochaines sessions sur des exercices de {worst_label} : la moyenne y est nettement en dessous du reste ({category_avg[worst_type]*100:.0f}%)."
-        elif delta < -0.05:
+        elif delta < -0.05 and second_half_avg < 0.5:
             recommendation = "Revenez temporairement sur des exercices de niveau inférieur pour consolider les bases avant de reprendre la progression."
+        elif delta < -0.05:
+            recommendation = "Vos derniers résultats sont un peu moins bons : relisez les conseils du professeur et continuez à vous entraîner à ce niveau."
         elif second_half_avg >= self.STRONG:
             recommendation = "Le niveau actuel est bien maîtrisé ; envisagez de passer au niveau CEFR supérieur si ce n'est pas déjà fait automatiquement."
         else:
@@ -117,3 +119,14 @@ class ReporterAgent:
         return Report(trend_summary=trend_summary, strength=strength,
                        weakness=weakness, recommendation=recommendation,
                        stability_note=stability_note)
+
+
+def review_queue(profile):
+    """Answers whose verdict the form agent declared uncertain (form and judge agents
+    disagreed). They do not change the learner's level and are listed for a teacher."""
+    out = []
+    for s in profile.sessions:
+        if getattr(s, 'status', None) == 'uncertain':
+            out.append({'when': s.timestamp[:16].replace('T', ' '), 'answer': s.learner_answer,
+                        'reference': s.reference, 'form_label': s.label, 'judge_label': getattr(s, 'judge_label', None)})
+    return out

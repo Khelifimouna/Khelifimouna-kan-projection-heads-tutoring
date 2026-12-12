@@ -96,7 +96,10 @@ class FormAgent:
             missing = [w for w in r if w not in l]
             if extra or missing:
                 label = 'partially_corrected'
-                remaining.append(('…', ' '.join(missing) if missing else f"supprimer « {' '.join(extra)} »"))
+                wrong = ' '.join(extra) if extra else '…'
+                right = ' '.join(missing) if missing else '(supprimer)'
+                remaining.append((wrong, right))
+                return self._result(label, frac, fixed, remaining, len(edits), new_errors=1)
         return self._result(label, frac, fixed, remaining, len(edits))
 
     @staticmethod
@@ -104,16 +107,30 @@ class FormAgent:
         if not s: return []
         return [(i1, i2, j1, j2) for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, s, r, autojunk=False).get_opcodes() if op != 'equal']
 
-    def _result(self, label, frac, fixed, remaining, n_sites):
+    @staticmethod
+    def _fmt(w, c):
+        if w in ('___', '…'):
+            return f"dans le trou, « {c} »"
+        if c == '(supprimer)':
+            return f"supprimer « {w} »"
+        return f"« {w} » → « {c} »"
+
+    def _result(self, label, frac, fixed, remaining, n_sites, new_errors=0):
         score = LABEL_SCORE[label] if label != 'partially_corrected' else 0.25 + 0.5 * frac
-        if remaining:
-            todo = '; '.join(f"« {w} » → « {c} »" for w, c in remaining[:3])
-            xai = f"{len(fixed)}/{max(n_sites,1)} erreur(s) corrigée(s). Reste à corriger : {todo}."
-        else:
-            xai = f"Toutes les erreurs de l'exercice sont corrigées ({n_sites} site(s))."
-        fb = f"Réponse {LABEL_FR[label]} — {len(fixed)}/{max(n_sites,1)} erreur(s) corrigée(s)."
+        n = max(n_sites, 1)
+        n_fixed = n_sites if (label == 'fully_corrected' and not fixed) else len(fixed)
+        site_left = remaining[:len(remaining) - new_errors]
+        added = remaining[len(remaining) - new_errors:] if new_errors else []
+        parts = [f"Erreurs de l'exercice corrigées : {n_fixed} sur {n}."]
+        if site_left:
+            parts.append("Reste à corriger : " + '; '.join(self._fmt(w, c) for w, c in site_left[:3]) + ".")
+        if added:
+            parts.append("Nouvelle erreur : " + '; '.join(self._fmt(w, c) for w, c in added) + ".")
+        xai = ' '.join(parts)
+        fb = f"Réponse {LABEL_FR[label]} — {n_fixed}/{n} erreur(s) corrigée(s)."
         return EvalResult('form', label, float(score), float(score) * 100, cefr_of(score), fb, xai,
-                          {'fixed': fixed, 'remaining': remaining, 'n_sites': n_sites})
+                          {'fixed': fixed, 'remaining': remaining, 'n_sites': n_sites,
+                           'n_fixed': n_fixed, 'new_errors': new_errors})
 
 # ------------------------------------------------------------------ agent SENS
 def _make_grid(n, G, k, lo=-3.0, hi=3.0):
@@ -161,7 +178,8 @@ class MeaningAgent:
         return float(np.clip(self.a * cos + self.b, 0.0, 1.0))
 
     def evaluate(self, learner: str, reference: str) -> EvalResult:
-        score = self.similarity(reference, learner)
+        # Réponse identique à la référence (après normalisation) : score maximal, comme pour l'agent forme.
+        score = 1.0 if tokens(learner) == tokens(reference) else self.similarity(reference, learner)
         lw, rw = set(tokens(learner)), [w for w in tokens(reference) if w not in _STOP]
         missing = [w for w in dict.fromkeys(rw) if w not in lw]
         cefr = cefr_of(score)

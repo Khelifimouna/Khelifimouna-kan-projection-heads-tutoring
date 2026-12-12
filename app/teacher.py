@@ -153,11 +153,15 @@ class GeminiTeacher:
         self.model_id = self.models[0]
         print(f"[Teacher] Gemini loaded ✅ (modèles : {self.models})")
 
-    def get_exercise(self, cefr_level, exercise_type='auto', exclude_instruction=None):
+    def get_exercise(self, cefr_level, exercise_type='auto', exclude_instruction=None, already_done=None):
         pool = EXERCISES.get(cefr_level, EXERCISES['B1'])
         if exercise_type != 'auto':
             filtered = [e for e in pool if e['type'] == exercise_type]
             pool = filtered if filtered else pool
+        if already_done:   # exercices déjà faits par cet apprenant : on en propose d'abord un nouveau
+            fresh = [e for e in pool if e['instruction_en'] not in already_done]
+            if fresh:
+                pool = fresh
         if exclude_instruction and len(pool) > 1:
             narrowed = [e for e in pool if e['instruction'] != exclude_instruction]
             if narrowed:
@@ -179,6 +183,8 @@ Learner response: "{learner_answer}"
 Evaluator score: {score*100:.1f}%
 Evaluator analysis (which errors remain / missing meaning): {xai_explanation}
 Base your correction on the remaining errors listed above; do not invent other errors.
+If the evaluator score is 100% or no error remains, say clearly that the answer is correct and do not suggest any change.
+Write correct French with all accents and apostrophes (é, è, à, ç, l', d'). Use plain text only (no asterisks, no markdown).
 
 Provide structured bilingual academic feedback. Return ONLY this JSON:
 {{

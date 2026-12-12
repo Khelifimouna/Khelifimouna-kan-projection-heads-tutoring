@@ -22,6 +22,10 @@ class Session:
     agent: Optional[str] = None              # 'form' (correction) ou 'meaning' (traduction/rédaction)
     label: Optional[str] = None              # fully/partially/uncorrected, off_task, graded
     remaining_errors: Optional[List] = None  # sites d'erreur non corrigés (agent forme)
+    raw_answer: Optional[str] = None         # saisie brute (exercice à trous : mot(s) seul(s) avant reconstruction)
+    status: Optional[str] = None             # 'committed' | 'uncertain' (agents.py) ; None = ancien format
+    judge_label: Optional[str] = None        # avis de l'agent juge, s'il a été consulté
+    agent_trace: Optional[List] = None       # messages échangés entre agents pour cette réponse
 
 @dataclass
 class Profile:
@@ -55,7 +59,7 @@ class LearnerProfiler:
             self.profiles[name] = Profile(name=name, current_cefr=initial_cefr)
         return self.profiles[name]
 
-    def update(self, name, score, exercise_type, cefr_level, learner_answer, **eval_meta):
+    def update(self, name, score, exercise_type, cefr_level, learner_answer, count=True, **eval_meta):
         """eval_meta (facultatif) : exercise_id, source_sentence, reference,
         raw_semantic_score, penalty, evaluator_version. cefr_level est le niveau
         de l'exercice servi ; il est désormais aussi enregistré dans exercise_cefr."""
@@ -66,10 +70,11 @@ class LearnerProfiler:
             cefr_level=p.current_cefr, score=score,
             learner_answer=learner_answer,
             exercise_cefr=cefr_level, **eval_meta))
-        p.score_history.append(score)
         p.total_exercises += 1
-        p.avg_score = float(np.mean(p.score_history))
-        self._adapt_cefr(p)
+        if count:   # count=False : verdict incertain, enregistré mais sans effet sur le niveau
+            p.score_history.append(score)
+            p.avg_score = float(np.mean(p.score_history))
+            self._adapt_cefr(p)
         self._save()
         return p
 
@@ -159,7 +164,7 @@ class LearnerProfiler:
             'total': p.total_exercises,
             'avg': f"{p.avg_score*100:.1f}%",
             'best': f"{max(p.score_history)*100:.1f}%",
-            'progression': f"{prog:+.1f}%",
+            'progression': ('en hausse ↗' if prog > 5 else 'en baisse ↘' if prog < -5 else 'stable →'),
             'recent': [f"{s*100:.1f}%" for s in recent]
         }
 
