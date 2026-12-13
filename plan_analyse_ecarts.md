@@ -1,0 +1,8 @@
+# Écarts au plan d'analyse — collecte de décembre 2026
+
+Document daté, ajouté après la clôture et **avant** l'examen des annotations et de la justesse des verdicts.
+
+1. **Clôture.** La 300e réponse de correction utilisable a été enregistrée le 13 décembre 2026 à 18:12:14 (heure du serveur). L'analyse principale porte sur ces 300 réponses (196 grammaire, 66 conjugaison, 38 orthographe). Les réponses enregistrées après la clôture ne sont pas analysées.
+2. **Verbe entre parenthèses masqué.** Entre la mise en ligne de l'interface ui-v5.4 et sa correction (13 décembre 2026), le verbe à conjuguer des exercices à trous de la banque complémentaire (par exemple « (play) ») n'était pas affiché quand l'interface était en français. 4 des 300 réponses sont concernées. Elles restent dans l'analyse principale (l'accord entre l'agent forme et les annotations ne dépend pas de l'affichage) ; une analyse de sensibilité les retire.
+3. **Changements d'interface pendant la collecte.** Les versions de l'interface (ui-v5 à ui-v5.4) sont enregistrées avec chaque réponse et décrites dans le journal des modifications. Les règles de l'agent forme, du juge et du Planner n'ont pas changé. Avant ui-v5.3, un apprenant pouvait afficher un nouvel exercice sans répondre au précédent ; seules les réponses enregistrées sont analysées.
+4. **Annotation.** Chaque annotatrice reçoit les 300 réponses dans un ordre aléatoire différent, sans pseudonyme, date, version, verdict ni score. Pour les exercices à trous, la réponse est montrée sous forme de phrase complète (le mot tapé replacé dans le trou), comme l'agent forme l'évalue.
