@@ -9,9 +9,8 @@ Live demo of the revised system: https://huggingface.co/spaces/mounam/English-Tu
 ## Contents
 
 ```
-experiments/          Kaggle notebooks (V1, V3–V6) for the controlled results, and scripts
-                      MGS-07 to MGS-20 for the additional experiments (see experiments/README.md)
-results/raw/          Per-run logs (head × encoder × dimension × regime × seed)
+experiments/          Scripts MGS-07 to MGS-20 for the additional experiments (see experiments/README.md)
+results/raw/          Per-run logs of all controlled experiments (head × encoder × dimension × regime × seed)
 results/derived/      Aggregated tables and statistical tests used in the paper
 analysis/controlled/  Scripts: aggregation, Wilcoxon + Holm tests, LaTeX tables
 analysis/sts/         Overlap with STS-B and leave-one-encoder-out analysis
